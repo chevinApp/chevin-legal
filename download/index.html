@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarica Chevin</title>
+<meta name="description" content="Chevin: l'IA che sceglie le foto migliori e ti aiuta a liberare spazio. Disponibile su Google Play.">
+<meta property="og:title" content="Chevin – Pulizia foto con IA">
+<meta property="og:description" content="L'IA che sceglie le foto migliori e ti aiuta a liberare spazio.">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+       background:linear-gradient(180deg,#7C6CF0 0%,#4834C8 100%);display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+  main{max-width:420px;width:100%}
+  img{width:190px;height:auto;margin-bottom:12px}
+  h1{font-size:44px;font-weight:800;letter-spacing:-.5px}
+  p.tag{font-size:18px;opacity:.9;margin:6px 0 22px}
+  ul{list-style:none;padding:0;margin:0 auto 28px;text-align:left;display:inline-block;font-size:16px;line-height:1.9}
+  ul li::before{content:"✓";display:inline-block;width:22px;height:22px;line-height:22px;margin-right:10px;border-radius:50%;
+       background:#FDE082;color:#3C28AA;font-weight:800;text-align:center;font-size:13px}
+  .btn{display:block;width:100%;padding:18px;border-radius:999px;background:#FDE082;color:#3C28AA;font-size:19px;font-weight:800;text-decoration:none;
+       box-shadow:0 8px 24px rgba(20,10,80,.3)}
+  .btn:active{transform:scale(.98)}
+  .alt{display:inline-block;margin-top:16px;color:#E6E2FF;font-size:14px}
+  .ios{display:none;background:rgba(255,255,255,.15);border-radius:18px;padding:18px;font-size:16px;line-height:1.5}
+  .note{margin-top:22px;font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<main>
+  <img src="chevy.png" alt="Chevy, la mascotte di Chevin">
+  <h1>Chevin</h1>
+  <p class="tag">Tieni solo le foto migliori</p>
+  <ul>
+    <li>Analizza la galleria con l'IA, offline</li>
+    <li>Scarta le foto sfocate e venute male</li>
+    <li>Impara quali scatti piacciono a te</li>
+    <li>Libera spazio con un tocco</li>
+  </ul>
+  <div id="android">
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.app.chevin">Scarica su Google Play</a>
+    <a class="alt" href="https://play.google.com/store/apps/details?id=com.app.chevin" target="_blank" rel="noopener">Non si apre? Tocca qui</a>
+  </div>
+  <div class="ios" id="ios">Chevin per ora è disponibile solo su <b>Android</b> (versione 14 o successiva).<br>Mandala a un amico che ha Android!</div>
+  <p class="note">Richiede Android 14 o successivo</p>
+</main>
+<script>
+  var ua = navigator.userAgent || "";
+  var play = "https://play.google.com/store/apps/details?id=com.app.chevin";
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById("android").style.display = "none";
+    document.getElementById("ios").style.display = "block";
+  } else if (/Android/i.test(ua)) {
+    // Apre direttamente l'app Play Store, anche dai browser interni (Instagram, TikTok...)
+    document.getElementById("play").href =
+      "intent://details?id=com.app.chevin#Intent;scheme=market;package=com.android.vending;" +
+      "S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  }
+</script>
+</body>
+</html>
